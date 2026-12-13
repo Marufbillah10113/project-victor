@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090b12">
+<title>Project Victor — Infinite Chances</title>
+<style>
+:root{color-scheme:dark;--bg:#090713;--panel:#171126;--line:#382b55;--muted:#b8accf;--white:#f7f2ff;--gold:#c6a0ff;--green:#9ce8c1}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#38205d 0%,#171027 38%,var(--bg) 75%);color:var(--white);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif;display:grid;place-items:center;padding:22px}
+main{width:min(760px,100%);text-align:center}.eyebrow{letter-spacing:.28em;color:var(--gold);font-size:.75rem;text-shadow:0 0 22px #bd8aff55;font-weight:700}.brand{font-size:clamp(2rem,7vw,4rem);line-height:1.05;letter-spacing:.08em;margin:12px 0}.sub{color:var(--muted);margin:0 auto 28px;max-width:540px}.panel{background:linear-gradient(145deg,#211735,#130f20);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,36px);box-shadow:0 24px 80px #0008}.step{display:none}.step.active{display:block;animation:appear .35s ease}@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}h2{font-size:clamp(1.4rem,4vw,2rem);margin:0 0 10px}p{color:var(--muted)}label{display:block;text-align:left;font-weight:650;margin:22px 0 8px}select{width:100%;padding:15px 42px 15px 14px;border:1px solid #55416f;border-radius:12px;background:#100c1b;color:var(--white);font:inherit;outline:none}select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #c6a0ff33}.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:26px}button{border:0;border-radius:999px;padding:13px 24px;font:700 1rem system-ui;cursor:pointer;transition:transform .15s,background .15s;touch-action:manipulation}.primary{background:var(--gold);color:#17120a}.secondary{background:#302344;color:var(--white);border:1px solid #58436f}button:active{transform:scale(.97)}button:focus-visible{outline:3px solid white;outline-offset:3px}.game-area{position:relative;height:min(42vh,330px);min-height:250px;border:1px dashed #654d83;border-radius:18px;background:radial-gradient(ellipse,#2a1b40,#100b1b);overflow:hidden;margin-top:22px}.runaway{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,#a044b8,#7137a8);color:white;box-shadow:0 8px 28px #8e42c955;white-space:nowrap}.runaway.won{background:linear-gradient(135deg,#35a879,#237d68);color:#fff}.hint{font-size:.9rem;color:#8894aa}.message{min-height:52px;margin:18px 0 0;color:#dce3f0}.final{font-size:clamp(1.3rem,4vw,2rem);font-weight:750;color:var(--green);margin:20px 0}.small{font-size:.8rem;color:#77839a;margin-top:24px}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">V C T R · PROJECT VICTOR</div>
+  <h1 class="brand">INFINITE CHANCES</h1>
+  <p class="sub">A small reminder for the days when continuing feels difficult.</p>
+  <section class="panel">
+    <div class="step active" id="step1">
+      <h2>Do you really want to give up?</h2>
+      <p>You don't have to explain anything in your own words. Choose what feels closest.</p>
+      <label for="reason">What's weighing on you?</label>
+      <select id="reason">
+        <option value="">Choose a reason…</option>
+        <option>I'm tired of trying again and again.</option>
+        <option>Nothing seems to be working.</option>
+        <option>I feel like I'm falling behind everyone.</option>
+        <option>I'm scared I'll never succeed.</option>
+        <option>I've lost my motivation.</option>
+        <option>Everything feels too difficult right now.</option>
+        <option>I don't believe in myself anymore.</option>
+        <option>I'm exhausted and don't know what to do.</option>
+        <option>I feel like I'm disappointing people.</option>
+        <option>I'm afraid all this effort will mean nothing.</option>
+      </select>
+      <div class="actions"><button class="primary" id="continue1">Continue</button></div>
+    </div>
+
+    <div class="step" id="step2">
+      <h2>What does it feel like right now?</h2>
+      <p>There is no wrong answer. Pick the one that fits best.</p>
+      <label for="feeling">Choose how you're feeling</label>
+      <select id="feeling">
+        <option value="">Choose one…</option>
+        <option>I'm overwhelmed. I need to pause and breathe.</option>
+        <option>I feel stuck, and I can't see progress.</option>
+        <option>I'm afraid of failing again.</option>
+        <option>I'm comparing my journey with everyone else's.</option>
+        <option>I want to keep going, but I feel drained.</option>
+      </select>
+      <div class="actions">
+        <button class="secondary" id="back1">Back</button>
+        <button class="primary" id="continue2">Continue</button>
+      </div>
+    </div>
+
+    <div class="step" id="step3">
+      <h2>One last question.</h2>
+      <p>For this moment, what do you need most?</p>
+      <label for="need">Choose your next step</label>
+      <select id="need">
+        <option value="">Choose one…</option>
+        <option>I need a short pause, then I'll try again.</option>
+        <option>I need to take one small step at a time.</option>
+        <option>I need to remember why I started.</option>
+        <option>I need to ask someone I trust for support.</option>
+      </select>
+      <div class="actions">
+        <button class="secondary" id="back2">Back</button>
+        <button class="primary" id="startGame">Let's continue</button>
+      </div>
+    </div>
+
+    <div class="step" id="step4">
+      <h2 id="gameTitle">Are you sure?</h2>
+      <p class="hint">Try to click the button. It won't make it easy.</p>
+      <div class="game-area" id="arena">
+        <button class="runaway" id="giveUp">GIVE UP</button>
+      </div>
+      <div class="message" id="message" aria-live="polite">Sometimes the hardest step is simply trying once more.</div>
+    </div>
+
+    <div class="step" id="step5">
+      <div class="eyebrow">THIS IS YOUR REMINDER</div>
+      <h2>You are still here. Your story isn't over.</h2>
+      <div class="final">As long as you live, there are infinite chances, so don't give up.</div>
+      <p id="recap"></p>
+      <p class="small" style="margin-top:18px;opacity:.65">No restart. This is enough.</p>
+    </div>
+  </section>
+  <div class="small">WHERE LEGENDS FALL, VICTOR'S RISE.</div>
+</main>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const steps = [...document.querySelectorAll('.step')];
+  let attempts = 0, finished = false, lastMove = 0;
+  const messages = [
+    "You have made it through difficult days before.",
+    "A slow step is still a step forward.",
+    "You don't need to solve everything today.",
+    "Rest if you need to. Your worth is not measured by speed.",
+    "One setback cannot decide your whole future."
+  ];
+  function show(n) { steps.forEach((s,i)=>s.classList.toggle('active',i===n-1)); }
+  function required(id) {
+    const el=$(id);
+    if(!el.value){el.focus();el.style.borderColor='#e87979';return false;}
+    el.style.borderColor='';return true;
+  }
+  $('continue1').addEventListener('click',()=>{if(required('reason'))show(2);});
+  $('back1').addEventListener('click',()=>show(1));
+  $('continue2').addEventListener('click',()=>{if(required('feeling'))show(3);});
+  $('back2').addEventListener('click',()=>show(2));
+  $('startGame').addEventListener('click',()=>{
+    if(!required('need'))return;
+    attempts=0;finished=false;$('message').textContent="Sometimes the hardest step is simply trying once more.";
+    $('gameTitle').textContent="Are you sure?";$('giveUp').textContent="GIVE UP";
+    $('giveUp').classList.remove('won');$('giveUp').style.left='50%';$('giveUp').style.top='50%';
+    show(4);
+  });
+  function moveButton() {
+    if(finished)return;
+    const arena=$('arena'),btn=$('giveUp');
+    const maxX=Math.max(0,arena.clientWidth-btn.offsetWidth-16);
+    const maxY=Math.max(0,arena.clientHeight-btn.offsetHeight-16);
+    btn.style.transform='none';
+    btn.style.left=(8+Math.random()*maxX)+'px';
+    btn.style.top=(8+Math.random()*maxY)+'px';
+    attempts++;
+    $('message').textContent=messages[(attempts-1)%messages.length];
+    if(attempts>=20){
+      finished=true;btn.textContent="I WON'T GIVE UP";btn.classList.add('won');
+      btn.style.left='50%';btn.style.top='50%';btn.style.transform='translate(-50%,-50%)';
+      $('gameTitle').textContent="You made a choice.";
+      $('message').textContent="The button stopped running. Now make your choice.";
+    }
+  }
+  $('giveUp').addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!finished)moveButton();});
+  $('giveUp').addEventListener('click',()=>{
+    if(!finished){moveButton();return;}
+    const answers = {
+      reason: $('reason').value,
+      feeling: $('feeling').value,
+      need: $('need').value
+    };
+    // Flask receives the selected choices and confirms the final step.
+    fetch('/api/complete', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(answers)
+    }).catch(() => null).finally(() => {
+      $('recap').textContent = "You chose: “" + answers.reason + "” " + answers.feeling + " " + answers.need;
+      show(5);
+    });
+  });
+  // Touch devices: move on the first tap, then let the final button work normally.
+  $('giveUp').addEventListener('touchstart',e=>{if(!finished){e.preventDefault();moveButton();}},{passive:false});
+})();
+</script>
+</body>
+</html>
